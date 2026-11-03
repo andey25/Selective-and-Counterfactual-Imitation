@@ -1,0 +1,14 @@
+{
+  "inv": {
+    "lambda_inv": 0.01,
+    "lambda_resp": 0.0
+  },
+  "inv_all": {
+    "lambda_inv": 0.001,
+    "lambda_resp": 0.0
+  },
+  "scs": {
+    "lambda_inv": 0.01,
+    "lambda_resp": 0.01
+  }
+}

@@ -1,0 +1,6 @@
+# C0: color only, friction fixed at mu_mid.
+name: c0
+mu_levels: [mu_mid]
+colors: [red, green]
+rho: null
+fixed_mu: mu_mid

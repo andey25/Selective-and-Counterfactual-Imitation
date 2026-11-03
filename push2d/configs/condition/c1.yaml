@@ -1,0 +1,6 @@
+# C1: friction varies, color independent (rho = 0.5).
+name: c1
+mu_levels: [mu_low, mu_high]
+colors: [red, green]
+rho: null
+fixed_mu: null

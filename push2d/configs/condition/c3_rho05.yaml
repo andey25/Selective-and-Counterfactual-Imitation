@@ -1,0 +1,9 @@
+# C3 at rho = 0.5: three training frictions, sampled equally, color independent of friction.
+# rho = 0.5 under the C3 rule is exactly the independent distribution, so rho is null and the
+# splits are C1's (balanced is in distribution).
+name: c3_rho05
+mu_levels: [mu_low, mu_mid, mu_high]
+colors: [red, green]
+rho: null
+fixed_mu: null
+interp_levels: [mu_lowmid, mu_midhigh]

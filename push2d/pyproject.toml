@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scs"
+version = "0.1.0"
+description = "SCS-Push2D: a 2D friction-and-color pushing benchmark for Selective Counterfactual Supervision"
+requires-python = ">=3.10"
+dependencies = [
+    "pymunk>=6.6",
+    "numpy",
+    "torch",
+    "gymnasium",
+    "pyyaml",
+    "imageio",
+    "opencv-python",
+    "pandas",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["env", "data", "outputs"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]

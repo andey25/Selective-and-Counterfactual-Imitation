@@ -1,0 +1,47 @@
+# FrictionPush2D parameters (SPEC Section 2). Units: px, s, px/s.
+arena_size: 512.0
+goal: [256.0, 256.0]
+r_disk: 25.0
+m_disk: 1.0
+r_pusher: 15.0
+g: 1000.0
+contact_friction: 0.3
+elasticity: 0.0
+rotational_friction: true
+dt: 0.005
+substeps: 10                 # physics steps per control step -> 20 Hz control
+k_p: 100.0
+k_v: 20.0
+max_steps: 200               # control steps only; the probe is not counted
+success_tol: 15.0
+v_rest: 1.0
+n_rest: 3
+release_gap: 6.0             # in_contact = gap < release_gap
+
+start_dist: [150.0, 190.0]   # disk distance from goal at reset
+start_gap: 2.0               # pusher-disk gap at reset
+
+probe_push_steps: 6
+probe_coast_steps: 34
+probe_lead: 12.0
+
+# Observation noise (SPEC Section 2.3). sigma_read is the difficulty knob, FROZEN at M6 (G4, val
+# episodes): the smallest of {30, 40, 50} where bc's reversed success is >= 20 points below id.
+# 30 px gives a Bayes-optimal low/high probe accuracy of 95.8% (||delta|| = 103.6 px).
+sigma_read: 30.0             # probe_obs = probe_true + eps, eps ~ N(0, sigma_read^2) per reading, px
+sigma_gain: 0.0              # per-episode probe gain (rev 2); off: an MLP can undo it from the trace shape
+sigma_vel: 2.0               # Gaussian noise on observed velocities, px/s
+
+mu_levels:
+  mu_xlow: 0.04
+  mu_low: 0.06
+  mu_mid: 0.17
+  mu_high: 0.50
+  mu_xhigh: 0.80
+  mu_lowmid: 0.10            # C3 interp levels (C3 trains on mu_low, mu_mid, mu_high)
+  mu_midhigh: 0.30
+
+colors:
+  red: [0.9, 0.15, 0.15]
+  green: [0.15, 0.8, 0.2]
+  blue: [0.2, 0.3, 0.9]

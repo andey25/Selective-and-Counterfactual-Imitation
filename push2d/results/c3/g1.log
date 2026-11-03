@@ -1,0 +1,29 @@
+
+************************************************************
+
+***** Use of Purdue BoilerKey or SSH keys is Required ******
+
+************************************************************
+
+== Probe (true probe_context, seeds 0..49) ==
+level        mu  push-end px  post-probe slide px
+mu_xlow    0.04        12.49                35.37
+mu_low     0.06        12.48                23.30
+mu_mid     0.17        12.47                 8.16
+mu_high    0.50        12.47                 2.86
+mu_xhigh   0.80        12.47                 1.84
+mu_lowmid  0.10        12.47                13.81
+mu_midhigh  0.30        12.47                 4.68
+
+== G1: expert at every friction level (200 episodes each) ==
+level      success  need  med err  p90 err  med signed  truncated  steps
+mu_xlow     100.0%   95%     2.34     4.14       +2.34       0.0%   61.2  PASS
+mu_low      100.0%   98%     2.84     5.10       +2.84       0.0%   50.8  PASS
+mu_mid      100.0%   98%     2.78     4.94       +2.78       0.0%   39.6  PASS
+mu_high     100.0%   98%     2.72     4.88       +2.72       0.0%   35.7  PASS
+mu_xhigh    100.0%   95%     3.18     5.20       +3.18       0.0%   34.5  PASS
+mu_lowmid   100.0%   98%     3.31     5.24       +3.31       0.0%   44.2  PASS
+mu_midhigh   100.0%   98%     3.18     5.05       +3.18       0.0%   36.3  PASS
+G1 PASS
+
+SUMMARY  G1 PASS

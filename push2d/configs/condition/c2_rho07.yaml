@@ -1,0 +1,6 @@
+# C2: friction varies, P(red | mu_low) = P(green | mu_high) = 0.7.
+name: c2_rho07
+mu_levels: [mu_low, mu_high]
+colors: [red, green]
+rho: 0.7
+fixed_mu: null

@@ -1,0 +1,6 @@
+# Dataset sizes and pairing (SPEC Sections 5 and 7.1). Shared by all conditions.
+n_base_episodes: 1000
+pair_frac: 0.10
+resp_threshold: 5.0
+chunk_len: 8
+n_eval_episodes: 200

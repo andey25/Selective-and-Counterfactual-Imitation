@@ -1,0 +1,7 @@
+# Structural flags live in scs.methods.registry; this file holds tunable weights only.
+# Control: inv plus BC on both sides of the physics-pair batches, weighted by lambda_resp = scs's
+# chosen lambda_resp, with lambda_inv = inv's (not tuned separately). The exact counterpart of scs
+# without the response structure.
+name: inv_pairw
+lambda_inv: 10
+lambda_resp: 0.001

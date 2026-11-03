@@ -1,0 +1,4 @@
+# Structural flags live in scs.methods.registry; this file holds tunable weights only.
+name: inv_all
+lambda_inv: 0.001
+lambda_resp: 0

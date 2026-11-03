@@ -1,0 +1,8 @@
+# C3: three training frictions, sampled equally. P(red | mu_low) = P(green | mu_high) = 0.9;
+# mu_mid is red / green 50/50 (reversed flips low and high, mid stays 50/50).
+name: c3_rho09
+mu_levels: [mu_low, mu_mid, mu_high]
+colors: [red, green]
+rho: 0.9
+fixed_mu: null
+interp_levels: [mu_lowmid, mu_midhigh]

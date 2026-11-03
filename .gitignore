@@ -1,0 +1,9 @@
+/push2d/env/
+/push2d/data/
+/push2d/outputs/
+__pycache__/
+*.egg-info/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/

@@ -1,0 +1,15 @@
+condition,method,input_mode,split,friction_acc,sigma_read
+c1,ideal_probe_only,reference,balanced,0.9578897347274022,30.0
+c1,ideal_probe_color,reference,balanced,0.9578897347274022,30.0
+c2_rho07,ideal_probe_only,reference,id,0.9578897347274022,30.0
+c2_rho07,ideal_probe_color,reference,id,0.9622120915370739,30.0
+c2_rho07,ideal_probe_only,reference,balanced,0.9578897347274022,30.0
+c2_rho07,ideal_probe_color,reference,balanced,0.9532211980087975,30.0
+c2_rho07,ideal_probe_only,reference,reversed,0.9578897347274022,30.0
+c2_rho07,ideal_probe_color,reference,reversed,0.9442303044805209,30.0
+c2_rho09,ideal_probe_only,reference,id,0.9578897347274022,30.0
+c2_rho09,ideal_probe_color,reference,id,0.9780659508689638,30.0
+c2_rho09,ideal_probe_only,reference,balanced,0.9578897347274022,30.0
+c2_rho09,ideal_probe_color,reference,balanced,0.9265896660260036,30.0
+c2_rho09,ideal_probe_only,reference,reversed,0.9578897347274022,30.0
+c2_rho09,ideal_probe_color,reference,reversed,0.8751133811830434,30.0

@@ -1,0 +1,6 @@
+# Scripted expert parameters (SPEC Section 3). Units: px.
+# release_gap lives in configs/env/default.yaml: the environment's in_contact test owns it.
+push_lead: 24.0              # nominal cruise speed k_p * push_lead / k_v = 120 px/s
+max_release_dist: 120.0      # cruise speed capped at sqrt(2 mu g * this); binds only at mu_xlow
+release_margin: 0.0
+retreat_dist: 40.0

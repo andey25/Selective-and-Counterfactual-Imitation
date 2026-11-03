@@ -1,0 +1,5 @@
+# Structural flags live in scs.methods.registry; this file holds tunable weights only.
+# lambda_inv and lambda_resp are selected from {0.1, 1, 10} on the balanced validation split.
+name: scs
+lambda_inv: 10
+lambda_resp: 0.001

@@ -1,0 +1,19 @@
+# Policy and optimization (SPEC Section 6).
+input_mode: full             # full | oracle_mu | no_probe | no_color
+encoder_hidden: [256, 256]
+feat_dim: 64
+head_hidden: [256]
+steps: 100000               # M4: 30k at lr 3e-4 left bc at 78-85% id on C0 (release timing)
+batch_size: 256
+pair_batch_size: 256
+lr: 1.0e-3                   # M4: 100% id and unseen_color on C0 for seeds 0-2 with 100k steps
+weight_decay: 1.0e-4
+schedule: cosine             # after a linear warmup of warmup_steps
+warmup_steps: 1000
+grad_clip: 1.0               # global gradient-norm clip, same for every method
+log_every: 100
+device: cuda                 # use train.device=cpu to override
+temporal_ensemble: false
+use_chunk_mask: false        # true: padded chunk entries are left out of L_BC (all 8 used by default)
+eval_workers: 16             # CPU processes stepping evaluation episodes (policy runs on CPU there)
+pool_physics_twins: true     # false (ablation): physics twins/pairs reach a policy only through pair losses

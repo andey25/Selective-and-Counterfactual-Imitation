@@ -1,0 +1,7 @@
+condition,method,input_mode,split,friction_acc,sigma_read
+c2_rho09,ideal_probe_only,reference,id,0.9578897347274022,30.0
+c2_rho09,ideal_probe_color,reference,id,0.9780659508689638,30.0
+c2_rho09,ideal_probe_only,reference,balanced,0.9578897347274022,30.0
+c2_rho09,ideal_probe_color,reference,balanced,0.9265896660260036,30.0
+c2_rho09,ideal_probe_only,reference,reversed,0.9578897347274022,30.0
+c2_rho09,ideal_probe_color,reference,reversed,0.8751133811830434,30.0
