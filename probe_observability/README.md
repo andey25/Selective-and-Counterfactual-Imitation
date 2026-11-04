@@ -33,10 +33,13 @@ noise vary independently. Every seed and split is fixed in the configuration.
 
 ## Reproduce
 
-From this directory, using Python with NumPy and ReportLab:
+From this directory, create an isolated environment and install the declared
+dependencies:
 
 ```bash
-python src/probe_observability.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python src/probe_observability.py
 ```
 
 The command regenerates all CSV/JSON results in `outputs/probe_observability/`
