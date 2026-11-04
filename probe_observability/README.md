@@ -1,6 +1,6 @@
 # Probe Observability Experiment
 
-This folder contains Anik's compact assumption-checking experiment for the SCS
+This folder contains a compact assumption-checking experiment for the SCS
 project: can friction be inferred from a short interaction history, and how much
 history and excitation are needed?
 
