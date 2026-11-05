@@ -25,6 +25,7 @@ CONFIG_DIR = ROOT / "configs"
 
 METHOD_NAMES = ("bc", "bc_cf", "inv", "scs", "inv_all", "bc_cf_pairw", "inv_pairw")
 INPUT_MODES = ("full", "oracle_mu", "no_probe", "no_color")
+TASK_MODES = ("release", "timed_arrival")
 GROUP_DEFAULTS = {
     "env": "default",
     "expert": "default",
@@ -37,6 +38,7 @@ GROUP_DEFAULTS = {
 
 @dataclass
 class EnvConfig:
+    task_mode: str
     arena_size: float
     goal: tuple[float, float]
     r_disk: float
@@ -54,6 +56,8 @@ class EnvConfig:
     success_tol: float
     v_rest: float
     n_rest: int
+    target_steps: int
+    target_window: int
     release_gap: float
     start_dist: tuple[float, float]
     start_gap: float
@@ -160,6 +164,13 @@ class Config:
             raise ValueError(f"method.name must be one of {METHOD_NAMES}, got {self.method.name}")
         if self.train.input_mode not in INPUT_MODES:
             raise ValueError(f"train.input_mode must be one of {INPUT_MODES}")
+        if self.env.task_mode not in TASK_MODES:
+            raise ValueError(f"env.task_mode must be one of {TASK_MODES}")
+        if self.env.task_mode == "timed_arrival":
+            if not 0 < self.env.target_steps < self.env.max_steps:
+                raise ValueError("timed_arrival requires 0 < target_steps < max_steps")
+            if self.env.target_window < 0:
+                raise ValueError("env.target_window must be nonnegative")
 
     def abs_path(self, rel: str) -> Path:
         """Resolve a config path (data_dir, output_dir) relative to the repo root."""

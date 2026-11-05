@@ -17,6 +17,12 @@ every comparison, with two or three training frictions, at every pair budget and
 ablation shows the response term does teach the correct friction response when it is the only
 source of that information, but on states the policy rarely visits, so success does not improve.
 
+A bounded timed-arrival follow-up moves useful response pairs onto both successful friction
+trajectories. Its task-validity checks pass, but the seed-0 learning gate does not: SCS substantially
+improves paired response error when counterfactual twins are excluded from cloning, without a
+validation-supported rollout-success gain. See
+[`docs/REACHABILITY_EXPERIMENT.md`](docs/REACHABILITY_EXPERIMENT.md).
+
 ## Layout
 
 | Path | Contents |

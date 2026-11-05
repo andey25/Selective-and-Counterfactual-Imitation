@@ -46,6 +46,19 @@ def test_resp_loss_on_bc_scale():
     assert resp.item() == pytest.approx(bc.item(), rel=1e-5)
 
 
+def test_response_residual_is_difference_of_bc_residuals_and_bounded():
+    """Paired BC upper-bounds response loss; exact endpoint fits make it redundant."""
+    g = torch.Generator().manual_seed(11)
+    pred0, predp, act0, actp = (torch.randn(32, 8, 2, generator=g) for _ in range(4))
+    e0, ep = pred0 - act0, predp - actp
+    response = resp_loss(pred0, predp, act0, actp)
+    torch.testing.assert_close(response, torch.mean((ep - e0) ** 2))
+    bound = 2.0 * (bc_loss(pred0, act0) + bc_loss(predp, actp))
+    assert response <= bound + 1e-7
+
+    assert resp_loss(act0, actp, act0, actp).item() == 0.0
+
+
 def test_inv_loss_zero_for_identical_features():
     f = torch.randn(7, 64)
     assert inv_loss(f, f.clone()).item() == 0.0

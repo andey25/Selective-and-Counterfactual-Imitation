@@ -27,6 +27,38 @@ def push_lead(mu: float, env_cfg: EnvConfig, cfg: ExpertConfig) -> float:
     return cfg.push_lead * min(1.0, v_cap / v_nominal)
 
 
+def timed_push_lead(
+    state: EnvState,
+    d_rem: float,
+    mu: float,
+    env_cfg: EnvConfig,
+    cfg: ExpertConfig,
+) -> float:
+    """Lead required to reach the goal and coast to rest near ``target_steps``.
+
+    Under one-dimensional Coulomb deceleration ``a = mu g``, a body cruising at speed ``v``
+    for the remaining push distance and then coasting to rest covers distance ``D`` in
+
+        T = D / v + v / (2 a).
+
+    The smaller quadratic root gives the slow, controllable cruise speed. If the requested
+    arrival time is physically infeasible, the time-optimal speed ``sqrt(2 a D)`` is used. The
+    position-controller lead is converted from speed using its steady-state relation
+    ``v = k_p * lead / k_v``. Recomputing this value at every step supplies feedback for approach
+    transients and makes friction affect actions throughout the successful trajectory.
+    """
+    distance = max(d_rem, 0.0)
+    if distance == 0.0:
+        return 0.0
+    remaining = max((env_cfg.target_steps - state.t) * env_cfg.control_dt, env_cfg.control_dt)
+    decel = mu * env_cfg.g
+    at = decel * remaining
+    disc = at * at - 2.0 * decel * distance
+    speed = at - np.sqrt(disc) if disc >= 0.0 else np.sqrt(2.0 * decel * distance)
+    lead = speed * env_cfg.k_v / env_cfg.k_p
+    return float(np.clip(lead, 1.0, cfg.push_lead))
+
+
 def expert_act(state: EnvState, mu: float, env_cfg: EnvConfig, cfg: ExpertConfig) -> np.ndarray:
     """Absolute pusher target (px). Pure: depends only on (state, mu, configs).
 
@@ -44,7 +76,11 @@ def expert_act(state: EnvState, mu: float, env_cfg: EnvConfig, cfg: ExpertConfig
     d_stop = speed**2 / (2.0 * mu * env_cfg.g)
     if state.released or d_stop >= d_rem - cfg.release_margin:
         return retreat_point(pusher, disk, cfg.retreat_dist, env_cfg)
-    lead = push_lead(mu, env_cfg, cfg)
+    lead = (
+        timed_push_lead(state, d_rem, mu, env_cfg, cfg)
+        if env_cfg.task_mode == "timed_arrival"
+        else push_lead(mu, env_cfg, cfg)
+    )
     step = contact_point(disk, u, env_cfg) + lead * u - pusher
     n = float(np.hypot(step[0], step[1]))
     return pusher + (step * (lead / n) if n > lead else step)

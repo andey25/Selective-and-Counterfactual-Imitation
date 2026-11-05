@@ -4,7 +4,7 @@ import pytest
 from scs.config import load_config
 from scs.envs import BodyState, EnvState, FrictionPush2D
 from scs.envs.geometry import contact_point
-from scs.experts import expert_act, run_expert_episode
+from scs.experts import expert_act, run_expert_episode, timed_push_lead
 from scs.experts.scripted import push_lead
 
 CFG = load_config()
@@ -77,3 +77,38 @@ def test_disk_past_goal_releases_without_flip(mu_name):
     s = _state(disk, 40.0 * u0, pusher, released=False)
     a = expert_act(s, ENV.mu_levels[mu_name], ENV, EXPERT)
     assert np.dot(a - pusher, u0) < 0.0
+
+
+def test_timed_expert_succeeds_and_arrives_in_window():
+    cfg = load_config(["env=timed_arrival"])
+    env = FrictionPush2D(cfg.env)
+    for mu_name in ("mu_low", "mu_high"):
+        for seed in range(20):
+            result = run_expert_episode(env, seed, mu_name, "red", cfg.expert)
+            assert result.success and not result.truncated
+            assert abs(result.steps - cfg.env.target_steps) <= cfg.env.target_window
+
+
+def test_timed_wrong_friction_plan_fails():
+    cfg = load_config(["env=timed_arrival"])
+    env = FrictionPush2D(cfg.env)
+    low, high = cfg.env.mu_levels["mu_low"], cfg.env.mu_levels["mu_high"]
+    mismatched = [
+        run_expert_episode(env, seed, "mu_low", "red", cfg.expert, assumed_mu=high)
+        for seed in range(20)
+    ] + [
+        run_expert_episode(env, seed, "mu_high", "red", cfg.expert, assumed_mu=low)
+        for seed in range(20)
+    ]
+    assert np.mean([r.success for r in mismatched]) < 0.35
+
+
+def test_timed_lead_depends_on_friction_before_release():
+    cfg = load_config(["env=timed_arrival"])
+    env = FrictionPush2D(cfg.env)
+    env.reset(seed=3, options={"mu": "mu_low", "color": "red"})
+    state = env.get_state()
+    d_rem = float(np.linalg.norm(np.asarray(cfg.env.goal) - state.disk_pos))
+    low = timed_push_lead(state, d_rem, cfg.env.mu_levels["mu_low"], cfg.env, cfg.expert)
+    high = timed_push_lead(state, d_rem, cfg.env.mu_levels["mu_high"], cfg.env, cfg.expert)
+    assert abs(low - high) > 1.0

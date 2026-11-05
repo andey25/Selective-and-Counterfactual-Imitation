@@ -107,6 +107,7 @@ def _rollout_group(task: tuple[str, list[tuple[int, int, str, str]]]) -> list[di
                     "success": bool(info["is_success"]),
                     "final_err": float(info["dist"]),
                     "signed_err": float(info["signed_err"]),
+                    "timing_err": int(info["timing_err"]),
                     "truncated": bool(truncated),
                     "steps": int(info["t"]),
                 }
@@ -253,6 +254,7 @@ def evaluate_run(
                 "success": float(np.mean([r["success"] for r in res])),
                 "final_err": float(np.median([r["final_err"] for r in res])),
                 "signed_err": float(np.median([r["signed_err"] for r in res])),
+                "timing_abs_err": float(np.median([abs(r["timing_err"]) for r in res])),
                 "truncated": float(np.mean([r["truncated"] for r in res])),
                 "nie": nie,
                 "pre": pre,

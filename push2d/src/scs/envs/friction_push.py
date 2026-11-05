@@ -238,12 +238,19 @@ class FrictionPush2D(gym.Env):
         state, ep = self._require_state(), self._episode()
         offset = state.disk_pos - np.asarray(self.cfg.goal)
         dist = float(np.linalg.norm(offset))
+        timing_err = state.t - self.cfg.target_steps if self.cfg.task_mode == "timed_arrival" else 0
+        timing_ok = (
+            abs(timing_err) <= self.cfg.target_window
+            if self.cfg.task_mode == "timed_arrival"
+            else True
+        )
         return {
             "t": state.t,
             "released": state.released,
             "dist": dist,
             "signed_err": float(np.dot(offset, ep.u0)),  # > 0: overshoot past the goal
-            "is_success": bool(terminated and dist < self.cfg.success_tol),
+            "timing_err": timing_err,
+            "is_success": bool(terminated and dist < self.cfg.success_tol and timing_ok),
         }
 
     def _episode(self) -> Episode:

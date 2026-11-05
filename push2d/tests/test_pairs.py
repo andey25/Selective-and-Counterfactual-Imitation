@@ -149,6 +149,23 @@ def test_generate_three_level_dataset():
     assert sum(by_source[x]["kept"] for x in cfg.condition.mu_levels) == len(pp["t"])
 
 
+def test_timed_pairs_cover_both_friction_trajectories():
+    cfg = load_config(
+        [
+            "env=timed_arrival",
+            "condition=c2_rho09",
+            "data.n_base_episodes=24",
+            "data.pair_frac=0.25",
+        ]
+    )
+    ds = generate_dataset(cfg, n_workers=2)
+    kept = ds.meta["physics_pairs_kept"]
+    assert ds.meta["expert_success"] == 1.0
+    assert kept["mu_low"]["kept"] > 0
+    assert kept["mu_high"]["kept"] > 0
+    assert kept["total"]["frac"] > 0.35
+
+
 def _check_probe_noise(cfg, ds):
     env = FrictionPush2D(cfg.env)
     obs, _ = env.reset(seed=int(ds.episodes["seed"][3]), options={"mu": "mu_low", "color": "red"})
