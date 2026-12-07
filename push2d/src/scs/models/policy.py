@@ -24,7 +24,7 @@ def input_dim(env_cfg: EnvConfig, input_mode: str) -> int:
 def policy_input(
     obs: torch.Tensor, mu: torch.Tensor, input_mode: str, env_cfg: EnvConfig
 ) -> torch.Tensor:
-    """Apply the input variant to normalized obs [B, 54] (and normalized true mu [B]).
+    """Apply the input variant to normalized state observations (and normalized true mu [B]).
 
     Zeroing a normalized field sets it to its training mean, which for an MLP is the same as
     dropping it.

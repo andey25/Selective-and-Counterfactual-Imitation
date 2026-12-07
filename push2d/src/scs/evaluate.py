@@ -35,7 +35,7 @@ from scs.data.generate import (
     twin_mus,
 )
 from scs.data.splits import EVAL_SEED, PHASES, split_episodes, split_names
-from scs.envs import FrictionPush2D
+from scs.envs import FrictionPush2D, obs_dim
 from scs.models.policy import Policy, input_dim, policy_input
 from scs.utils.io import load_json, load_npz, save_json, save_npz
 
@@ -43,7 +43,7 @@ log = logging.getLogger("scs.evaluate")
 
 
 class PolicyRunner:
-    """CPU policy: raw obs [B, 54] (px) and true mu [B] -> first action delta [B, 2] (px)."""
+    """CPU policy: raw state observations and true mu -> first action delta [B, 2] (px)."""
 
     def __init__(self, run: Path):
         ckpt = torch.load(run / "model.pt", map_location="cpu", weights_only=False)
@@ -129,6 +129,8 @@ def _eval_pair_task(task: tuple[int, int, str, str, str, list[str]]) -> dict[str
 def eval_pairs_key(cfg: Config, split: str, phase: str) -> str:
     return config_hash(
         {
+            "observation_schema": "control_time_v1",
+            "observation_dim": obs_dim(cfg.env),
             "env": cfg.env,
             "expert": cfg.expert,
             "condition": cfg.condition,

@@ -17,11 +17,21 @@ every comparison, with two or three training frictions, at every pair budget and
 ablation shows the response term does teach the correct friction response when it is the only
 source of that information, but on states the policy rarely visits, so success does not improve.
 
-A bounded timed-arrival follow-up moves useful response pairs onto both successful friction
-trajectories. Its task-validity checks pass, but the seed-0 learning gate does not: SCS substantially
-improves paired response error when counterfactual twins are excluded from cloning, without a
-validation-supported rollout-success gain. See
+A timed-arrival variant moves response pairs onto both successful friction trajectories. Its
+task-validity checks pass. In the initial seed-0 pilot, SCS improves paired response error when
+counterfactual twins are excluded from cloning, while rollout success remains inconclusive. See
 [`docs/REACHABILITY_EXPERIMENT.md`](docs/REACHABILITY_EXPERIMENT.md).
+
+The initial timed-arrival policy observation omitted elapsed control time, which the expert uses
+to choose its speed. The corrected follow-up includes normalized control time and reruns the
+policy comparison across five seeds. In the corrected task, reversed test success is 57.1% for BC,
+74.4% for invariant BC, and 73.2% for SCS when both physics-pair endpoints enter cloning. When
+physics twins are withheld from cloning, SCS reduces response error from 0.692 to 0.308 and
+scores 77.2% versus 73.1% within the strict timing window; the paired 95% interval for this
+success difference includes zero. The run, evaluation, and summary scripts are
+`scripts/run_timed_timeobs_seed.sh`, `scripts/evaluate_timed_timeobs.py`, and
+`scripts/summarize_timed_timeobs.py`; their outputs are collected under
+`results/timed_arrival_timeobs/`.
 
 ## Layout
 

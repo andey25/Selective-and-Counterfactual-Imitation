@@ -1,8 +1,10 @@
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
 from scs.config import load_config
-from scs.envs import BodyState, EnvState, FrictionPush2D, simulate, step_state
+from scs.envs import BodyState, EnvState, FrictionPush2D, obs_dim, simulate, step_state
 from scs.envs.friction_push import obs_layout, sample_initial_state
 from scs.envs.geometry import contact_point, push_direction, retreat_point
 from scs.envs.physics import WALL_RADIUS, friction_limits, wall_bounds
@@ -167,6 +169,17 @@ def test_observation_layout_and_noise():
     ep = noisy.episode
     expected = ep.noise.gain * ep.probe_true + ep.noise.probe_eps
     np.testing.assert_allclose(obs_n[lay["probe_context"]], expected, rtol=1e-6)
+
+
+def test_timed_observation_exposes_control_phase_without_changing_release_dimension():
+    timed = load_config(["env=timed_arrival"]).env
+    assert obs_dim(CFG) == 54
+    assert obs_dim(timed) == 55
+    env = FrictionPush2D(timed)
+    env.reset(seed=7, options={"mu": "mu_low", "color": "red"})
+    env.set_state(replace(env.get_state(), t=17))
+    obs = env._obs()
+    np.testing.assert_allclose(obs[obs_layout(timed)["control_time"]], [17 / timed.max_steps])
 
 
 @pytest.mark.parametrize("mu_name", ["mu_low", "mu_high"])
