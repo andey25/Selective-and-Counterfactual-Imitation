@@ -1,0 +1,48 @@
+# Timed-arrival variant. The disk must stop at the goal near a fixed control step, so the expert
+# continuously adjusts its cruise speed for friction instead of differing only at release.
+task_mode: timed_arrival
+arena_size: 512.0
+goal: [256.0, 256.0]
+r_disk: 25.0
+m_disk: 1.0
+r_pusher: 15.0
+g: 1000.0
+contact_friction: 0.3
+elasticity: 0.0
+rotational_friction: false
+dt: 0.005
+substeps: 10
+k_p: 100.0
+k_v: 20.0
+max_steps: 100
+success_tol: 15.0
+v_rest: 1.0
+n_rest: 3
+target_steps: 55
+target_window: 4
+release_gap: 6.0
+
+start_dist: [150.0, 190.0]
+start_gap: 2.0
+
+probe_push_steps: 6
+probe_coast_steps: 34
+probe_lead: 12.0
+
+sigma_read: 30.0
+sigma_gain: 0.0
+sigma_vel: 2.0
+
+mu_levels:
+  mu_xlow: 0.04
+  mu_low: 0.06
+  mu_mid: 0.17
+  mu_high: 0.50
+  mu_xhigh: 0.80
+  mu_lowmid: 0.10
+  mu_midhigh: 0.30
+
+colors:
+  red: [0.9, 0.15, 0.15]
+  green: [0.15, 0.8, 0.2]
+  blue: [0.2, 0.3, 0.9]

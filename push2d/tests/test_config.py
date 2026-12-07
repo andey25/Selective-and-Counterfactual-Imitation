@@ -13,6 +13,14 @@ def test_defaults_match_spec():
     assert cfg.env.mu_levels["mu_high"] == 0.5
     assert cfg.env.goal == (256.0, 256.0)
     assert cfg.data.chunk_len == 8
+    assert cfg.env.task_mode == "release"
+
+
+def test_timed_arrival_config():
+    cfg = load_config(["env=timed_arrival"])
+    assert cfg.env.task_mode == "timed_arrival"
+    assert 0 < cfg.env.target_steps < cfg.env.max_steps
+    assert cfg.env.target_window > 0
 
 
 @pytest.mark.parametrize("path", sorted((CONFIG_DIR / "condition").glob("*.yaml")), ids=str)

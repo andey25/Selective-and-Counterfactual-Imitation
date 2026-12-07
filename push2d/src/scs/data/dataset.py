@@ -1,6 +1,6 @@
 """Datasets as device tensors plus per-stream batch samplers (SPEC Sections 5.3, 6.3).
 
-The whole dataset (tens of thousands of 54-d samples) fits on the GPU, so batches are index draws
+The whole dataset (tens of thousands of small state vectors) fits on the GPU, so batches are draws
 from ``torch.Generator`` streams instead of a DataLoader. Each stream (BC, nuisance pairs, physics
 pairs) has its own generator derived from the run seed, so the BC batches depend only on the seed
 and the pool, never on which losses a method turns on.

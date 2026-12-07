@@ -6,3 +6,5 @@ for imitation learning.
 | Project | Description |
 |---|---|
 | [`push2d/`](push2d/) | SCS-Push2D: a controlled 2D friction-and-color pushing benchmark. Report: [`push2d/REPORT.md`](push2d/REPORT.md). |
+| [`probe_observability/`](probe_observability/) | Controlled friction-observability experiment: history length, sensor noise, and active-probe strength. |
+

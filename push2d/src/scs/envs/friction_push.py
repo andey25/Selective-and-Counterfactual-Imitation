@@ -26,6 +26,9 @@ def obs_layout(cfg: EnvConfig) -> dict[str, slice]:
         ("goal_pos", 2),
         ("color_rgb", 3),
         ("probe_context", cfg.probe_len),
+        # The timed-arrival expert depends on the remaining horizon. Expose phase to keep that
+        # imitation problem Markov; the release task retains its original observation dimension.
+        ("control_time", int(cfg.task_mode == "timed_arrival")),
         ("released", 1),
     ]
     layout, start = {}, 0
@@ -139,7 +142,7 @@ def build_obs(
     probe_obs: np.ndarray,
     noise: EpisodeNoise,
 ) -> np.ndarray:
-    """54-d observation (px, px/s; unnormalized)."""
+    """State observation (px, px/s; control time is normalized to [0, 1])."""
     lay = obs_layout(cfg)
     vel_eps = noise.vel_eps[min(state.t, cfg.max_steps)]
     obs = np.empty(obs_dim(cfg), dtype=np.float64)
@@ -150,6 +153,7 @@ def build_obs(
     obs[lay["goal_pos"]] = cfg.goal
     obs[lay["color_rgb"]] = color_rgb
     obs[lay["probe_context"]] = probe_obs
+    obs[lay["control_time"]] = state.t / cfg.max_steps
     obs[lay["released"]] = float(state.released)
     return obs.astype(np.float32)
 
@@ -238,12 +242,19 @@ class FrictionPush2D(gym.Env):
         state, ep = self._require_state(), self._episode()
         offset = state.disk_pos - np.asarray(self.cfg.goal)
         dist = float(np.linalg.norm(offset))
+        timing_err = state.t - self.cfg.target_steps if self.cfg.task_mode == "timed_arrival" else 0
+        timing_ok = (
+            abs(timing_err) <= self.cfg.target_window
+            if self.cfg.task_mode == "timed_arrival"
+            else True
+        )
         return {
             "t": state.t,
             "released": state.released,
             "dist": dist,
             "signed_err": float(np.dot(offset, ep.u0)),  # > 0: overshoot past the goal
-            "is_success": bool(terminated and dist < self.cfg.success_tol),
+            "timing_err": timing_err,
+            "is_success": bool(terminated and dist < self.cfg.success_tol and timing_ok),
         }
 
     def _episode(self) -> Episode:

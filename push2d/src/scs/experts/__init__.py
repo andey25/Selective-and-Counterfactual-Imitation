@@ -6,6 +6,7 @@ from scs.experts.scripted import (
     expert_chunk,
     rollout_expert,
     run_expert_episode,
+    timed_push_lead,
 )
 
 __all__ = [
@@ -16,4 +17,5 @@ __all__ = [
     "expert_chunk",
     "rollout_expert",
     "run_expert_episode",
+    "timed_push_lead",
 ]

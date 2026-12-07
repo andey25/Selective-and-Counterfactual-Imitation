@@ -1,6 +1,7 @@
 /push2d/env/
-/push2d/data/
-/push2d/outputs/
+/push2d/.venv/
+/push2d/data*/
+/push2d/outputs*/
 __pycache__/
 *.egg-info/
 *.pyc

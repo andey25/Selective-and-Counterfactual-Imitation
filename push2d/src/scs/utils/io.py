@@ -16,6 +16,8 @@ DEFAULT_PAIR_FRAC = 0.10
 def dataset_dir(cfg: Config) -> Path:
     """``data/<condition>[_pf<pair_frac>]/seed<k>``; suffix only for a non-default pair_frac."""
     name = cfg.condition.name
+    if cfg.env.task_mode != "release":
+        name = f"{cfg.env.task_mode}__{name}"
     if cfg.data.pair_frac != DEFAULT_PAIR_FRAC:
         name += f"_pf{cfg.data.pair_frac:g}"
     return cfg.abs_path(cfg.data_dir) / name / f"seed{cfg.seed}"

@@ -16,7 +16,7 @@ from scs.config import load_config
 from scs.reference import reference_rows
 
 KEY = ["condition", "pair_frac", "method", "input_mode", "split"]
-METRICS = ["success", "final_err", "signed_err", "truncated", "nie", "pre"]
+METRICS = ["success", "final_err", "signed_err", "timing_abs_err", "truncated", "nie", "pre"]
 # Two-sided 95% Student-t quantiles by degrees of freedom.
 T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}
 
@@ -48,6 +48,11 @@ def main() -> None:
     lines = (out / f"results{suffix}.jsonl").read_text().splitlines()
     df = pd.DataFrame([json.loads(x) for x in lines if x.strip()])
     df = df.drop_duplicates(subset=[*KEY, "seed"], keep="last")
+    # Older release-task results predate the timing diagnostic. Keep them aggregatable while
+    # exposing the metric for timed-arrival experiments.
+    for metric in METRICS:
+        if metric not in df:
+            df[metric] = np.nan
     df[METRICS] = df[METRICS].astype(float)
 
     g = df.groupby(KEY, sort=False)
@@ -78,8 +83,8 @@ def main() -> None:
         md += [f"## {cond}", ""]
         md += [
             "| method | input | pair_frac | split | seeds | success % | final err px | "
-            "signed err px | truncated % | NIE px | PRE |",
-            "|---|---|---|---|---|---|---|---|---|---|---|",
+            "signed err px | timing err steps | truncated % | NIE px | PRE |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for _, r in sub.iterrows():
             cells = [

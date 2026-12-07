@@ -1,4 +1,5 @@
 # FrictionPush2D parameters (SPEC Section 2). Units: px, s, px/s.
+task_mode: release
 arena_size: 512.0
 goal: [256.0, 256.0]
 r_disk: 25.0
@@ -16,6 +17,8 @@ max_steps: 200               # control steps only; the probe is not counted
 success_tol: 15.0
 v_rest: 1.0
 n_rest: 3
+target_steps: 0              # unused by the release task
+target_window: 0             # unused by the release task
 release_gap: 6.0             # in_contact = gap < release_gap
 
 start_dist: [150.0, 190.0]   # disk distance from goal at reset

@@ -35,7 +35,7 @@ from scs.data.generate import (
     twin_mus,
 )
 from scs.data.splits import EVAL_SEED, PHASES, split_episodes, split_names
-from scs.envs import FrictionPush2D
+from scs.envs import FrictionPush2D, obs_dim
 from scs.models.policy import Policy, input_dim, policy_input
 from scs.utils.io import load_json, load_npz, save_json, save_npz
 
@@ -43,7 +43,7 @@ log = logging.getLogger("scs.evaluate")
 
 
 class PolicyRunner:
-    """CPU policy: raw obs [B, 54] (px) and true mu [B] -> first action delta [B, 2] (px)."""
+    """CPU policy: raw state observations and true mu -> first action delta [B, 2] (px)."""
 
     def __init__(self, run: Path):
         ckpt = torch.load(run / "model.pt", map_location="cpu", weights_only=False)
@@ -107,6 +107,7 @@ def _rollout_group(task: tuple[str, list[tuple[int, int, str, str]]]) -> list[di
                     "success": bool(info["is_success"]),
                     "final_err": float(info["dist"]),
                     "signed_err": float(info["signed_err"]),
+                    "timing_err": int(info["timing_err"]),
                     "truncated": bool(truncated),
                     "steps": int(info["t"]),
                 }
@@ -128,6 +129,8 @@ def _eval_pair_task(task: tuple[int, int, str, str, str, list[str]]) -> dict[str
 def eval_pairs_key(cfg: Config, split: str, phase: str) -> str:
     return config_hash(
         {
+            "observation_schema": "control_time_v1",
+            "observation_dim": obs_dim(cfg.env),
             "env": cfg.env,
             "expert": cfg.expert,
             "condition": cfg.condition,
@@ -253,6 +256,7 @@ def evaluate_run(
                 "success": float(np.mean([r["success"] for r in res])),
                 "final_err": float(np.median([r["final_err"] for r in res])),
                 "signed_err": float(np.median([r["signed_err"] for r in res])),
+                "timing_abs_err": float(np.median([abs(r["timing_err"]) for r in res])),
                 "truncated": float(np.mean([r["truncated"] for r in res])),
                 "nie": nie,
                 "pre": pre,
